@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.happy.tracku"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.happy.tracku"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 23
-        versionName = "1.23"
+        targetSdk = 36
+        versionCode = 25
+        versionName = "1.25"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
