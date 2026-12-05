@@ -135,58 +135,7 @@ public class LoginActivity extends AppCompatActivity
                     }
 
                 }
-//                else {
-//
-//
-//                    if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE)
-//                            != PackageManager.PERMISSION_GRANTED||ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
-//                            != PackageManager.PERMISSION_GRANTED||ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-//                            != PackageManager.PERMISSION_GRANTED) {
-//                        // Permission is not granted
-//
-//                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-//
-//                            ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.READ_PHONE_STATE,Manifest.permission.ACCESS_COARSE_LOCATION ,Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE,Manifest.permission.POST_NOTIFICATIONS},121);
-//
-//                        }else
-//                        {
-//                            ActivityCompat.requestPermissions(this,
-//                                    new String[] { Manifest.permission.READ_PHONE_STATE,Manifest.permission.ACCESS_COARSE_LOCATION ,Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE},
-//                                    121);
-//                        }
-//
-//                        /*if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-//
-//                            ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.POST_NOTIFICATIONS},121);
-//
-//                        }*/
-//
-//                        //permissions();
-//
-//
-//                    }
-//
-//
-//                    else
-//                    {
-//
-//                        if(Fns.isInternetAvailable(this))
-//                        {
-//
-//                            //Uploading From Secret File
-//                            //new NetworkChangeReceiver.UploadPickedUpEntriesInSecretFileTask(this).execute();
-//
-//                            new LoginTask(this, usernameString, passwordString).execute();
-//
-//
-//                        }else
-//                        {
-//                            Fns.neutralAlert("Alert","No Internet Connected",this);
-//                        }
-//
-//                    }
-//
-//                }
+
             }
             break;
         }
@@ -230,7 +179,7 @@ public class LoginActivity extends AppCompatActivity
             dbHelper = new DbHelper(mContext);
 
 
-            pd.setTitle("Please wait");
+            pd.setTitle("Please waitogin Tsk");
             pd.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
             pd.setMessage("wait...");
             pd.setCancelable(false);
@@ -519,7 +468,7 @@ public class LoginActivity extends AppCompatActivity
             super.onPreExecute();
             pd = new ProgressDialog(context.get());
             pd.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
-            pd.setMessage("Loading");
+            pd.setMessage("Loading Pull master");
             pd.setCancelable(false);
             pd.show();
         }

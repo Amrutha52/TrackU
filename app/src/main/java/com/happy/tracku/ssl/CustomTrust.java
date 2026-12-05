@@ -50,33 +50,40 @@ public final class CustomTrust {
             trustManager = trustManagerForCertificates(trustedCertificatesInputStream());
             SSLContext sslContext = SSLContext.getInstance("TLSv1.2");
             //  sslContext.init(null, new TrustManager[]{trustManager}, null);
+            sslContext.init(
+                    null,
+                    new TrustManager[]{trustManager},
+                    null
+            );
+
             sslContext.init(null, trustAllCerts, new java.security.SecureRandom());
             sslSocketFactory = sslContext.getSocketFactory();
 
 
             //Resolver googleFirstResolver = new SimpleResolver("8.8.8.8");
-            Dns dns = new Dns() {
-                @NotNull
-                @Override
-                public List<InetAddress> lookup(@NotNull String s) throws UnknownHostException {
-                    List<InetAddress> returnList = new ArrayList<>();
-
-                    returnList.add(InetAddress.getByName("8.8.8.8"));
-                    returnList.add(InetAddress.getByName("8.8.4.4"));
-
-                    return returnList;
-                }
-
-            };
+//            Dns dns = new Dns() {
+//                @NotNull
+//                @Override
+//                public List<InetAddress> lookup(@NotNull String s) throws UnknownHostException {
+//                    List<InetAddress> returnList = new ArrayList<>();
+//
+//                    returnList.add(InetAddress.getByName("8.8.8.8"));
+//                    returnList.add(InetAddress.getByName("8.8.4.4"));
+//
+//                    return returnList;
+//                }
+//
+//            };
 
             client = new OkHttpClient.Builder()
                     //.dns(dns)
-                    .sslSocketFactory(sslSocketFactory, (X509TrustManager) trustAllCerts[0])
-                    .hostnameVerifier((hostname, session) -> true)
-                    .connectTimeout(180, TimeUnit.SECONDS)
-                    .readTimeout(180, TimeUnit.SECONDS)
-                    .callTimeout(180, TimeUnit.SECONDS)
-                    .writeTimeout(180,TimeUnit.SECONDS)
+                    //.sslSocketFactory(sslSocketFactory, (X509TrustManager) trustAllCerts[0])
+                    .sslSocketFactory(sslSocketFactory, trustManager)
+                    //.hostnameVerifier((hostname, session) -> true)
+                    .connectTimeout(30, TimeUnit.SECONDS)
+                    .readTimeout(60, TimeUnit.SECONDS)
+                    .callTimeout(90, TimeUnit.SECONDS)
+                    .writeTimeout(30,TimeUnit.SECONDS)
                     .protocols(Arrays.asList(Protocol.HTTP_1_1,Protocol.HTTP_2))
                     .build();
 

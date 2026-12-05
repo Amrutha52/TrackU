@@ -21,7 +21,7 @@ import com.happy.tracku.viewholders.PurchaseOrderListViewHolder;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Locale;
 
 
 public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrderListViewHolder> implements Filterable, View.OnClickListener {
@@ -36,7 +36,7 @@ public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrder
         this.purchaseOrderList = purchaseOrderList;
         this.purchaseOrderFilterList = new ArrayList<>(purchaseOrderList);//purchaseOrderList;
         this.companyValue = companyValue;
-        Log.e("Log", "purchaseOrderList" + purchaseOrderList);
+       // Log.e("Log", "purchaseOrderList" + purchaseOrderList);
 
 
     }
@@ -80,7 +80,7 @@ public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrder
         else
         {
             PurchaseOrder purchaseOrder = purchaseOrderFilterList.get(position-1);
-            Log.e("Log", "purchaseOrder" + purchaseOrder);
+            //Log.e("Log", "purchaseOrder" + purchaseOrder);
 
             holder.purchaseOrderNoTV.setText(purchaseOrder.getPurchaseOrderNumber().toString());
             holder.purchaseOrderDateTV.setText(purchaseOrder.getPurchaseOrderDate());
@@ -113,7 +113,7 @@ public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrder
 
                 String charString = charSequence.toString();
                 List<PurchaseOrder> filteredList = new ArrayList<>();
-                Log.e("Log", "filterlist" + purchaseOrderList);
+                //Log.e("Log", "filterlist" + purchaseOrderList);
 
                 if (charString.isEmpty())
                 {
@@ -125,23 +125,38 @@ public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrder
                 {
 
 
+                    String searchString = charString.toString().toLowerCase();
 
+//                    for(PurchaseOrder row: purchaseOrderList)
+//                    {
+//
+//                        // Corrected case-insensitive search logic
+//                        String vendorName = row.getVendorName().toLowerCase();
+//                        String invoiceNo = row.getPurchaseOrderNumber().toLowerCase();
+//
+//
+//                        if(vendorName.contains(searchString) || invoiceNo.contains(charString))
+//                        {
+//
+//                            filteredList.add(row);
+//                            //Log.e("Log", "filteredList" + filteredList);
+//                        }
+//
+//                    }
 
-                    for(PurchaseOrder row: purchaseOrderList)
-                    {
+                    for (PurchaseOrder row : purchaseOrderList) {
+                        String vendorName = row.getVendorName() == null
+                                ? ""
+                                : row.getVendorName().toLowerCase(Locale.ROOT);
 
-                        // Corrected case-insensitive search logic
-                        String vendorName = row.getVendorName().toLowerCase();
-                        String invoiceNo = row.getPurchaseOrderNumber().toLowerCase();
-                        String searchString = charString.toString().toLowerCase();
+                        String invoiceNo = row.getPurchaseOrderNumber() == null
+                                ? ""
+                                : row.getPurchaseOrderNumber().toLowerCase(Locale.ROOT);
 
-                        if(vendorName.contains(searchString) || invoiceNo.contains(charString))
-                        {
-
+                        if (vendorName.contains(searchString)
+                                || invoiceNo.contains(searchString)) {
                             filteredList.add(row);
-                            Log.e("Log", "filteredList" + filteredList);
                         }
-
                     }
 
                   //  purchaseOrderFilterList = filteredList;
@@ -150,7 +165,7 @@ public class PurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrder
 
                 FilterResults filterResults = new FilterResults();
                 filterResults.values = filteredList;//purchaseOrderFilterList;
-                Log.e("Log", "filterResults" + filterResults.toString());
+               // Log.e("Log", "filterResults" + filterResults.toString());
                 return filterResults;
             }
 

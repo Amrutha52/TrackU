@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.happy.tracku.R;
+import com.happy.tracku.gson.purchaseorderlist.PurchaseOrder;
 import com.happy.tracku.gson.stockoutorderlist.StockOutPurchaseOrder;
 import com.happy.tracku.viewes.StockOutOrderListActivity;
 import com.happy.tracku.viewes.StockOutPurchaseOrderItemListActivity;
@@ -21,6 +22,7 @@ import com.happy.tracku.viewholders.PurchaseOrderListViewHolder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class StockoutPurchaseOrderListAdapter extends RecyclerView.Adapter<PurchaseOrderListViewHolder> implements Filterable, View.OnClickListener {
     Context context;
@@ -33,7 +35,7 @@ public class StockoutPurchaseOrderListAdapter extends RecyclerView.Adapter<Purch
         this.context = context;
         this.stockOutPurchaseOrderList = stockOutPurchaseOrderList;
         this.stockOutPurchaseOrderFilterList = new ArrayList<>(stockOutPurchaseOrderList);//stockOutPurchaseOrderList;
-        Log.e("Log", "stockOutPurchaseOrderList" + stockOutPurchaseOrderList);
+       // Log.e("Log", "stockOutPurchaseOrderList" + stockOutPurchaseOrderList);
         this.companyValue = companyValue;
 
 
@@ -78,7 +80,7 @@ public class StockoutPurchaseOrderListAdapter extends RecyclerView.Adapter<Purch
         else
         {
             StockOutPurchaseOrder purchaseOrder = stockOutPurchaseOrderFilterList.get(position-1);
-            Log.e("Log", "purchaseOrder" + purchaseOrder);
+            //Log.e("Log", "purchaseOrder" + purchaseOrder);
 
             holder.purchaseOrderNoTV.setText(purchaseOrder.getPurchaseOrderNumber().toString());
             holder.purchaseOrderDateTV.setText(purchaseOrder.getPurchaseOrderDate());
@@ -115,7 +117,7 @@ public class StockoutPurchaseOrderListAdapter extends RecyclerView.Adapter<Purch
                 String charString = charSequence.toString();
 
                 List<StockOutPurchaseOrder> filteredList = new ArrayList<>();
-                Log.e("Log", "filterlist" + stockOutPurchaseOrderList);
+               // Log.e("Log", "filterlist" + stockOutPurchaseOrderList);
 
                 if (charString.isEmpty())
                 {
@@ -128,22 +130,38 @@ public class StockoutPurchaseOrderListAdapter extends RecyclerView.Adapter<Purch
                 {
                     // Loop through the original list (stockOutPurchaseOrderList)
 
+                    String searchString = charString.toString().toLowerCase();
 
-                    for(StockOutPurchaseOrder row: stockOutPurchaseOrderList)
-                    {
-                        // Corrected case-insensitive search logic
-                        String vendorName = row.getVendorName().toLowerCase();
-                        String invoiceNo = row.getPurchaseOrderNumber().toLowerCase();
-                        String searchString = charString.toString().toLowerCase();
+//                    for(StockOutPurchaseOrder row: stockOutPurchaseOrderList)
+//                    {
+//                        // Corrected case-insensitive search logic
+//                        String vendorName = row.getVendorName().toLowerCase();
+//                        String invoiceNo = row.getPurchaseOrderNumber().toLowerCase();
+//
+//
+//                        if(vendorName.contains(searchString) || invoiceNo.contains(charString))
+//
+//                        {
+//
+//                            filteredList.add(row);
+//                            //Log.e("Log", "filteredList" + filteredList);
+//                        }
+//
+//                    }
 
-                        if(vendorName.contains(searchString) || invoiceNo.contains(charString))
+                    for (StockOutPurchaseOrder row : stockOutPurchaseOrderList) {
+                        String vendorName = row.getVendorName() == null
+                                ? ""
+                                : row.getVendorName().toLowerCase(Locale.ROOT);
 
-                        {
+                        String invoiceNo = row.getPurchaseOrderNumber() == null
+                                ? ""
+                                : row.getPurchaseOrderNumber().toLowerCase(Locale.ROOT);
 
+                        if (vendorName.contains(searchString)
+                                || invoiceNo.contains(searchString)) {
                             filteredList.add(row);
-                            //Log.e("Log", "filteredList" + filteredList);
                         }
-
                     }
 
                    // stockOutPurchaseOrderList = filteredList;
